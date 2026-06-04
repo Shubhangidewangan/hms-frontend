@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class PatientServiceService {
-  baseUrl = "http://192.168.1.222:3000";
+ baseUrl = "https://hms-backend-o212.onrender.com";
 
   constructor(private http: HttpClient) { }
 
