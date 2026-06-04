@@ -1,0 +1,60 @@
+<div class="container">
+
+  <h2>Patient List</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="searchText"
+    (input)="applyFilter()"
+    placeholder="Search anything..."
+    class="search-box"
+  >
+
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Disease</th>
+          <th>Doctor</th>
+          <th>Admit Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let patient of filteredPatients | paginate:{itemsPerPage: 15, currentPage:p }">
+
+          <td>{{ patient.id }}</td>
+          <td>{{ patient.patient_name }}</td>
+          <td>{{ patient.age }}</td>
+          <td>{{ patient.disease }}</td>
+          <td>{{ patient.doctor_name }}</td>
+          <td>{{ patient.admit_date | date:'yyyy-MM-dd' }}</td>
+
+          <td>
+            <button (click)="deletePatient(patient.id)">
+              Delete
+            </button>
+
+            <button (click)="goToUpdate(patient)">
+              Update
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <pagination-controls (pageChange)="p = $event"></pagination-controls>
+
+</div>

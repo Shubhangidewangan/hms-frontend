@@ -1,0 +1,30 @@
+<div class="container">
+
+    <h2>Update Patient</h2>
+
+    <form *ngIf="patient">
+
+        <label>ID</label>
+        <input type="text" [(ngModel)]="patient.id" name="patient_id" readonly>
+
+        <label>Name</label>
+        <input type="text" [(ngModel)]="patient.patient_name" name="patient_name">
+
+        <label>Age</label>
+        <input type="number" [(ngModel)]="patient.age" name="age">
+
+        <label>Disease</label>
+        <input type="text" [(ngModel)]="patient.disease" name="disease">
+
+        <label>Doctor</label>
+        <input type="text" [(ngModel)]="patient.doctor_name" name="doctor_name">
+
+        <label>Date</label>
+        <input type="date" [(ngModel)]="patient.admit_date" name="admit_date">
+
+        <button type="button" (click)="updatePatient(patient)">
+            Update
+        </button>
+    </form>
+
+</div>

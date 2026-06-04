@@ -1,0 +1,88 @@
+<nav class="topbar">
+  <div class="brand">Hospital Management System</div>
+  <ul class="menu">
+    <a [routerLink]="['/']">Home</a>
+  </ul>
+</nav>
+
+<section class="form-section">
+  <div class="form-card">
+    <h2>Add Appointment</h2>
+
+    <form [formGroup]="appointmentForm" (ngSubmit)="addAppointment()">
+
+      <!-- Patient ID -->
+      <input type="number" formControlName="patient_id" placeholder="Patient ID"
+        [class.invalid]="appointmentForm.get('patient_id')?.invalid && (appointmentForm.get('patient_id')?.touched || appointmentForm.get('patient_id')?.dirty)">
+      <small *ngIf="appointmentForm.get('patient_id')?.invalid && (appointmentForm.get('patient_id')?.touched || appointmentForm.get('patient_id')?.dirty)">
+        Patient ID is required
+      </small>
+
+      <!-- Date -->
+      <input type="date" formControlName="appointment_date"
+        [class.invalid]="appointmentForm.get('appointment_date')?.invalid && (appointmentForm.get('appointment_date')?.touched || appointmentForm.get('appointment_date')?.dirty)">
+      <small *ngIf="appointmentForm.get('appointment_date')?.invalid && (appointmentForm.get('appointment_date')?.touched || appointmentForm.get('appointment_date')?.dirty)">
+        Date is required
+      </small>
+
+      <!-- Time -->
+      <input type="time" formControlName="appointment_time"
+        [class.invalid]="appointmentForm.get('appointment_time')?.invalid && (appointmentForm.get('appointment_time')?.touched || appointmentForm.get('appointment_time')?.dirty)">
+      <small *ngIf="appointmentForm.get('appointment_time')?.invalid && (appointmentForm.get('appointment_time')?.touched || appointmentForm.get('appointment_time')?.dirty)">
+        Time is required
+      </small>
+
+      <!-- Status -->
+      <input type="text" formControlName="status" placeholder="Status"
+        [class.invalid]="appointmentForm.get('status')?.invalid && (appointmentForm.get('status')?.touched || appointmentForm.get('status')?.dirty)">
+      <small *ngIf="appointmentForm.get('status')?.invalid && (appointmentForm.get('status')?.touched || appointmentForm.get('status')?.dirty)">
+        Min 3 characters
+      </small>
+
+      <button type="submit" [disabled]="appointmentForm.invalid">
+        Add Appointment
+      </button>
+    </form>
+  </div>
+</section>
+
+
+<section class="table-section">
+
+  <h2>Appointments</h2>
+
+
+  <input 
+    type="text"
+    [(ngModel)]="searchText"
+    (input)="applyFilter()"
+    placeholder="Search appointment..."
+    class="search-box"
+  >
+
+  <table>
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Disease</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let a of filteredAppointments">
+        <td>{{a.patient_name}}</td>
+        <td>{{a.disease}}</td>
+        <td>{{a.doctor_name}}</td>
+        <td>{{a.appointment_date}}</td>
+        <td>{{a.appointment_time}}</td>
+        <td>{{a.status}}</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</section>

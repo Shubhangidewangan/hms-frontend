@@ -1,0 +1,76 @@
+<h2>Hospital Dashboard Report</h2>
+
+<!-- 🔍 Search TOP -->
+<div class="search-section">
+  <h3>Search Patient Report</h3>
+  <input [(ngModel)]="patientId" placeholder="Enter Patient ID">
+  <button (click)="getPatientReport()">Search</button>
+
+  <table *ngIf="patientReport.length > 0">
+    <tr>
+      <th>Name</th>
+      <th>Disease</th>
+      <th>Doctor</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+    </tr>
+
+    <tr *ngFor="let r of patientReport">
+      <td>{{r.patient_name}}</td>
+      <td>{{r.disease}}</td>
+      <td>{{r.doctor_name}}</td>
+      <td>{{r.appointment_date | date:'shortDate'}}</td>
+      <td>{{r.appointment_time}}</td>
+      <td>{{r.status}}</td>
+    </tr>
+  </table>
+</div>
+
+<hr>
+
+<!-- Patients -->
+<h3>Patients by Date</h3>
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Total Patients</th>
+  </tr>
+
+  <tr *ngFor="let p of patientsByDate">
+    <td>{{p.admit_date | date:'shortDate'}}</td>
+    <td>{{p.total_patients}}</td>
+  </tr>
+</table>
+
+<hr>
+
+<!-- Appointments -->
+<h3>Appointments by Date</h3>
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Total Appointments</th>
+  </tr>
+
+  <tr *ngFor="let a of appointmentsByDate">
+    <td>{{a.appointment_date | date:'shortDate'}}</td>
+    <td>{{a.total_appointments}}</td>
+  </tr>
+</table>
+
+<hr>
+
+<!-- Disease -->
+<h3>Disease Report</h3>
+<table>
+  <tr>
+    <th>Disease</th>
+    <th>Total Patients</th>
+  </tr>
+
+  <tr *ngFor="let d of diseaseData">
+    <td>{{d.disease}}</td>
+    <td>{{d.total}}</td>
+  </tr>
+</table>

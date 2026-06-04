@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>Add Patient</h2>
+
+  <form #f="ngForm" (ngSubmit)="addPatient(f)" novalidate>
+
+    <label>Patient Name</label>
+    <input type="text" name="patient_name" ngModel required #name="ngModel"
+      [class.invalid]="name.invalid && (name.touched || name.dirty)">
+    <div class="error" *ngIf="name.invalid && name.touched">Required</div>
+
+    <label>Date of Birth</label>
+    <input type="date" name="dob" ngModel required #dob="ngModel"
+      (change)="calculateAge(dob.value)">
+    <div class="error" *ngIf="dob.invalid && dob.touched">Required</div>
+
+    <label>Age</label>
+    <input type="number" [value]="calculatedAge" readonly>
+
+    <label>Disease</label>
+    <select name="disease" ngModel required>
+      <option value="">Select Disease</option>
+      <option *ngFor="let d of diseases" [value]="d">{{d}}</option>
+    </select>
+
+    <label>Doctor Name</label>
+    <select name="doctor_name" ngModel required>
+      <option value="">Select Doctor</option>
+      <option *ngFor="let d of doctors" [value]="d">{{d}}</option>
+    </select>
+
+    <label>Admit Date</label>
+    <input type="date" name="admit_date" ngModel required>
+
+    <button type="submit" [disabled]="f.invalid">Add Patient</button>
+
+  </form>
+</div>

@@ -1,0 +1,45 @@
+<div class="login-wrapper">
+
+  <div class="login-card">
+
+    <h2>Login</h2>
+
+   
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" autocomplete="off">
+
+      <!-- Email -->
+      <div class="input-group">
+        <input 
+          type="email" 
+          formControlName="email" 
+          placeholder="Enter Email"
+          autocomplete="off">
+
+        <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+          Enter valid email
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <input 
+          type="password" 
+          formControlName="password" 
+          placeholder="Enter Password"
+          autocomplete="new-password">
+
+        <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Min 6 characters required
+        </small>
+      </div>
+
+      <!-- Button -->
+      <button type="submit" [disabled]="loginForm.invalid">
+        Login
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

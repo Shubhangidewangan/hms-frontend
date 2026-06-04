@@ -1,0 +1,97 @@
+<div class="signup-container">
+  <div class="signup-card">
+
+    <h2>Patient Registration</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+      <!-- Name -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" formControlName="name">
+        <small *ngIf="signupForm.get('name')?.touched && signupForm.get('name')?.invalid">
+          Name must be at least 3 characters
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" formControlName="email">
+        <small *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid">
+          Enter valid email
+        </small>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" formControlName="phone">
+        <small *ngIf="signupForm.get('phone')?.touched && signupForm.get('phone')?.invalid">
+          Enter 10 digit number
+        </small>
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group gender">
+        <label>Select Gender</label>
+        <div class="gender-options">
+          <label><input type="radio" value="Male" formControlName="gender"> Male</label>
+          <label><input type="radio" value="Female" formControlName="gender"> Female</label>
+        </div>
+        <small *ngIf="signupForm.get('gender')?.touched && signupForm.get('gender')?.invalid">
+          Select gender
+        </small>
+      </div>
+
+      <!-- DOB -->
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" (change)="calculateAge($event)">
+      </div>
+
+      <!-- Age (Auto) -->
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" formControlName="age" readonly>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" formControlName="password">
+        <small *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid">
+          Minimum 6 characters required
+        </small>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" formControlName="confirmPassword">
+        <small *ngIf="signupForm.errors?.['mismatch']">
+          Passwords do not match
+        </small>
+      </div>
+
+      <!-- Photo Upload -->
+      <div class="form-group">
+        <label>Upload Photo</label>
+        <input type="file" (change)="onFileSelect($event, 'photo')" accept="image/*">
+        <small *ngIf="photoError">{{ photoError }}</small>
+      </div>
+
+      <!-- Document Upload -->
+      <div class="form-group">
+        <label>Upload Document</label>
+        <input type="file" (change)="onFileSelect($event, 'document')" accept=".pdf,.doc,.docx">
+        <small *ngIf="documentError">{{ documentError }}</small>
+      </div>
+
+      <button type="submit" [disabled]="signupForm.invalid">
+        Register Patient
+      </button>
+
+    </form>
+  </div>
+</div>

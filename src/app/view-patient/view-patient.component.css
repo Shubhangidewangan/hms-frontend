@@ -1,0 +1,144 @@
+
+.container {
+  padding: 40px 20px;
+  background: #f4f6f8;
+  min-height: 100vh;
+}
+
+
+.container h2 {
+  color: #0d47a1;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+
+.search-box {
+  display: block;
+  margin: 0 auto 25px auto;
+  width: 320px;
+  max-width: 90%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.search-box:focus {
+  border-color: #0d47a1;
+  box-shadow: 0 0 5px rgba(13, 71, 161, 0.3);
+}
+
+
+.table-container {
+  overflow-x: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th, td {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #0d47a1;
+  color: white;
+  font-weight: 500;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tr:hover {
+  background: #e3f2fd;
+  transition: 0.3s;
+}
+
+
+td button {
+  padding: 6px 12px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+td button:hover {
+  background: #b71c1c;
+  transform: translateY(-1px);
+}
+
+
+::ng-deep .ngx-pagination {
+  margin-top: 20px;
+  text-align: center;
+}
+
+::ng-deep .ngx-pagination li {
+  display: inline-block;
+  margin: 0 5px;
+}
+
+::ng-deep .ngx-pagination a,
+::ng-deep .ngx-pagination button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #e3f2fd;
+  color: #0d47a1;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+::ng-deep .ngx-pagination .current {
+  background: #0d47a1;
+  color: white;
+}
+
+::ng-deep .ngx-pagination a:hover {
+  background: #bbdefb;
+}
+
+/* Media Query */
+@media (max-width: 768px) {
+  .table-container {
+    padding: 15px;
+  }
+
+  th, td {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+}
+
+td button {
+  margin-right: 8px;
+}

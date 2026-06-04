@@ -1,0 +1,165 @@
+/* NAVBAR */
+.topbar {
+  height: 70px;
+  background: #0d47a1;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.menu {
+  list-style: none;
+}
+
+.menu li {
+  display: inline;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  margin-left: 20px;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+
+.form-section {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  background: #f4f6f8;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.form-card h2 {
+  text-align: center;
+  color: #0d47a1;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #1976d2;
+}
+
+input.invalid {
+  border-color: red;
+}
+
+small {
+  color: red;
+  font-size: 12px;
+}
+
+button {
+  padding: 12px;
+  background: #0d47a1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #094080;
+}
+
+button:disabled {
+  background: #ccc;
+}
+
+
+.table-section {
+  padding: 30px 20px;
+  background: #f4f6f8;
+}
+
+.table-section h2 {
+  text-align: center;
+  color: #0d47a1;
+  margin-bottom: 15px;
+}
+
+
+.search-box {
+  display: block;
+  margin: 0 auto 20px auto;
+  width: 300px;
+  max-width: 90%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+th {
+  background: #0d47a1;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* Media Query */
+@media(max-width:768px) {
+  th, td {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
